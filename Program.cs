@@ -139,14 +139,51 @@ public class Program
     // Aşağıdaki metotları sırayla dolduracağız.
     private static void UyeEkle()
     {
-        Console.WriteLine("Üye ekleme henüz yazılmadı.");
+        string adSoyad = MetinOku("Ad soyad: ");
+        string telefon = MetinOku("Telefon: ");
+
+        Uye uye = new Uye(adSoyad, telefon);
+        kutuphane.UyeEkle(uye);
+
+        Console.WriteLine("Üye eklendi: " + uye);
     }
 
     private static void KayitEkle()
     {
-        Console.WriteLine("Kayıt ekleme henüz yazılmadı.");
-    }
+        Console.WriteLine("1. Kitap");
+        Console.WriteLine("2. Dergi");
+        Console.WriteLine("3. DVD");
+        int tur = SayiOku("Tür seçin: ");
 
+        if (tur < 1 || tur > 3)
+        {
+            throw new GecersizIslemException("Geçersiz tür seçimi.");
+        }
+
+        string baslik = MetinOku("Başlık: ");
+        int yayinYili = SayiOku("Yayın yılı: ");
+
+        Materyal materyal;
+        if (tur == 1)
+        {
+            string yazar = MetinOku("Yazar: ");
+            int sayfaSayisi = SayiOku("Sayfa sayısı: ");
+            materyal = new Kitap(baslik, yayinYili, yazar, sayfaSayisi);
+        }
+        else if (tur == 2)
+        {
+            int sayiNo = SayiOku("Sayı no: ");
+            materyal = new Dergi(baslik, yayinYili, sayiNo);
+        }
+        else
+        {
+            int sureDakika = SayiOku("Süre (dakika): ");
+            materyal = new Dvd(baslik, yayinYili, sureDakika);
+        }
+
+        kutuphane.MateryalEkle(materyal);
+        Console.WriteLine("Kayıt eklendi: " + materyal);
+    }
     private static void TumunuListele()
     {
         Console.WriteLine("Listeleme henüz yazılmadı.");
