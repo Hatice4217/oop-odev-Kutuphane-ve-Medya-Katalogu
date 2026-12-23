@@ -1,6 +1,7 @@
 ﻿using System;
 using KutuphaneKatalogu.Hatalar;
 using KutuphaneKatalogu.Servisler;
+using KutuphaneKatalogu.Modeller;
 
 namespace KutuphaneKatalogu;
 
@@ -12,7 +13,9 @@ public class Program
     public static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
-
+        
+        OrnekVerileriYukle();   
+        
         bool devam = true;
         while (devam)
         {
@@ -74,7 +77,39 @@ public class Program
         Console.WriteLine("0. Çıkış");
     }
 
-    // Kullanıcı sayı girene kadar tekrar sorar, böylece harf girince program çökmez.
+        // Örnek verileri yükleyen metot. Bu metot, uygulama başlatıldığında bazı üyeler ve materyaller ekler, böylece kullanıcı uygulamayı test edebilir.
+    private static void OrnekVerileriYukle()
+    {
+        Uye ayse = new Uye("Ayşe Yılmaz", "0532 111 22 33");
+        Uye mehmet = new Uye("Mehmet Demir", "0533 444 55 66");
+        Uye zeynep = new Uye("Zeynep Kaya", "0534 777 88 99");
+
+        kutuphane.UyeEkle(ayse);
+        kutuphane.UyeEkle(mehmet);
+        kutuphane.UyeEkle(zeynep);
+
+        Kitap sefiller = new Kitap("Sefiller", 1862, "Victor Hugo", 1463);
+        Kitap kucukPrens = new Kitap("Küçük Prens", 1943, "Antoine de Saint-Exupéry", 96);
+        Kitap sucVeCeza = new Kitap("Suç ve Ceza", 1866, "Fyodor Dostoyevski", 671);
+        Dergi bilimTeknik = new Dergi("Bilim ve Teknik", 2024, 650);
+        Dergi nationalGeographic = new Dergi("National Geographic", 2023, 12);
+        Dvd inception = new Dvd("Inception", 2010, 148);
+
+        kutuphane.MateryalEkle(sefiller);
+        kutuphane.MateryalEkle(kucukPrens);
+        kutuphane.MateryalEkle(sucVeCeza);
+        kutuphane.MateryalEkle(bilimTeknik);
+        kutuphane.MateryalEkle(nationalGeographic);
+        kutuphane.MateryalEkle(inception);
+
+        // Örnek ödünç verme işlemleri
+        kutuphane.OduncVer(kucukPrens.Id, ayse.Id, DateTime.Now.AddDays(-20));
+        kutuphane.OduncVer(bilimTeknik.Id, mehmet.Id, DateTime.Now.AddDays(-10));
+        kutuphane.OduncVer(inception.Id, zeynep.Id, DateTime.Now.AddDays(-1));
+        kutuphane.OduncVer(sefiller.Id, zeynep.Id, DateTime.Now.AddDays(-5));
+    }
+
+    // Kullanıcıdan sayı girişi almak için kullanılan metot. Kullanıcı geçerli bir sayı girene kadar tekrar tekrar giriş ister.
     private static int SayiOku(string mesaj)
     {
         while (true)
