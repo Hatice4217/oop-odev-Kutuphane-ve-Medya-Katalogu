@@ -13,6 +13,12 @@ try
     // 2. Ödünç verme işlemi
     kitap1.OduncVer(uye1, DateTime.Today);
     uye1.MateryalEkle(kitap1);
+    Dergi dergi1 = new Dergi("Bilim ve Teknik", 2024, 680);
+    Dvd dvd1 = new Dvd("Inception", 2010, 148);
+Console.WriteLine(dvd1);
+
+Console.WriteLine(dergi1);
+
     Console.WriteLine("\nÖdünç verildikten sonra:");
     Console.WriteLine(kitap1);
     Console.WriteLine("İade Tarihi: " + kitap1.IadeTarihi?.ToShortDateString());
