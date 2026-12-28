@@ -23,7 +23,7 @@ public class Uye : IAranabilir
         {
             if (string.IsNullOrWhiteSpace(value))
             {
-                throw new GecersizIslemException("<ad boşsa gösterilecek mesaj>");
+                throw new GecersizIslemException("Üye adı boş olamaz.");
             }
             adSoyad = value;
         }
